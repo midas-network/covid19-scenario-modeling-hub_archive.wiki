@@ -4,18 +4,18 @@
 
 * **location** - must be in "locations" column of locations.csv
 
-* **target** must meet the following criteria:
->   `"N wk ahead inc death" where N is a number between 1 and 26`
+* **sceanrio_id** - is in the format S-YYYY-MM-DD, were S is a single letter, per https://github.com/midas-network/covid19-scenario-modeling-hub#scenario-a-optimistic-scenario
 
->   `"N wk ahead cum death" where N is a number between 1 and 26`
+* **scenario_name** - must be either `optimistic`, `fatigue`, `counterfactual`, or `moderate`
 
->   `"N wk ahead inc case" where N is a number between 1 and 26`
+* **target** must meet one of the following criteria:
+1.    `"N wk ahead inc death" where N is a number between 1 and 26`,
+1.    `"N wk ahead cum death" where N is a number between 1 and 26`,
+1.    `"N wk ahead inc case" where N is a number between 1 and 26`,
+1.    `"N wk ahead cum case" where N is a number between 1 and 26`,
+1.    `"N wk ahead inc hosp" where N is a number between 1 and 26`,
+1.    `"N wk ahead cum hosp" where N is a number between 1 and 26`
 
->   `"N wk ahead cum case" where N is a number between 1 and 26`
-
->   `"N wk ahead inc hosp" where N is a number between 1 and 26`
-
->   `"N wk ahead cum hosp" where N is a number between 1 and 26`
 county locations should have only "case" targets
 
 * **model_projection_date** and **target_end_date** must be in YYYY-MM-DD format
@@ -28,7 +28,7 @@ quantile for "case" targets must be in
 c(0.025, 0.100, 0.250, 0.500, 0.750, 0.900, 0.975)
 checks quantile must be an int or float in [0, 1]
 
-**value** - must be an int or float and non-negative
+* **value** - must be an int or float and non-negative
 
 Additionally:
 
