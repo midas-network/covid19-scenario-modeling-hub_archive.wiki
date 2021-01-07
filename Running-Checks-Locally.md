@@ -7,7 +7,7 @@
 ```bash
 sudo easy_install pip
 pip3 install --upgrade setuptools
-pip3 install -r visualization/requirements.txt
+pip3 install -r code/validation/requirements.txt
 ```
 
 ### Validate new Scenario files
