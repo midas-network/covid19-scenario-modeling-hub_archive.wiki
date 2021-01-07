@@ -4,7 +4,7 @@
 
 * **location** - must be in "locations" column of locations.csv
 
-* **sceanrio_id** - is in the format S-YYYY-MM-DD, were S is a single letter, per https://github.com/midas-network/covid19-scenario-modeling-hub#scenario-a-optimistic-scenario
+* **scenario_id** - is in the format S-YYYY-MM-DD, were S is a single letter, per https://github.com/midas-network/covid19-scenario-modeling-hub#scenario-a-optimistic-scenario
 
 * **scenario_name** - must be either `optimistic`, `fatigue`, `counterfactual`, or `moderate`
 
