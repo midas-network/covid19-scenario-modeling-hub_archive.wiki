@@ -15,16 +15,16 @@ The metadata checks are implemented to conform to the specifications specified [
 -`contact_tracing` needs to be a string
 -`testing` needs to be a string
 -`vaccine_efficacy_delay` needs to be a string
--  `vaccine_hesitancy` needs to be a string
--  `vaccine_immunity_duration` needs to be a string
--   `nature_immunity_duration` needs to be a string
--   `importations` needs to be a string
--  `vaccine_efficacy_transmission` needs to be a string
-- `confidence_interval_method` needs to be a string
-- `calibration` needs to be a string
-- `spatial_structure` needs to be a string
-- `case_fatality_rate`,`infection_fatality_rate`, `asymptomatics` needs to be a number between 0 and 1, or Not applicable
-- `age_groups`  needs to be expressed as an array of groups, using the following example format (the bin sizes and number of bins are configurable) needs to be a string [0-5, 5-17, 18+], or Not applicable
+-`vaccine_hesitancy` needs to be a string
+-`vaccine_immunity_duration` needs to be a string
+-`nature_immunity_duration` needs to be a string
+-`importations` needs to be a string
+-`vaccine_efficacy_transmission` needs to be a string
+-`confidence_interval_method` needs to be a string
+-`calibration` needs to be a string
+-`spatial_structure` needs to be a string
+-`case_fatality_rate`,`infection_fatality_rate`, `asymptomatics` needs to be a number between 0 and 1, or Not applicable
+-`age_groups`  needs to be expressed as an array of groups, using the following example format (the bin sizes and number of bins are configurable) needs to be a string [0-5, 5-17, 18+], or Not applicable
      
 
 
