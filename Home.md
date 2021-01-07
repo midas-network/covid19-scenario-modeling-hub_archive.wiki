@@ -1,4 +1,4 @@
-Welcome to the covid19-forecast-hub wiki!
+Welcome to the covid19-scenario-modeling-hub wiki!
 
 * Submitting Forecasts
    * [Data Submission Instructions](https://github.com/midas-network/covid19-scenario-modeling-hub/tree/master/data-processed#data-submission-instructions)
