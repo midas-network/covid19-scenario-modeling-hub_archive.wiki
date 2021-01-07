@@ -1,4 +1,4 @@
-1. [Submit a PR](https://help.github.com/en/enterprise/2.16/user/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork) to the master branch of the covid-forecast-hub repo
+1. [Submit a PR](https://help.github.com/en/enterprise/2.16/user/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork) to the master branch of the covid19-scenario-modeling-hub repo
 1. Click on your PR: https://github.com/midas-network/covid19-scenario-modeling-hub/pulls
 1. Several minutes after you submit your PR, you willl be able to check if your PR has passed or failed
 * If your PR has **passed**, your PR is complete.
