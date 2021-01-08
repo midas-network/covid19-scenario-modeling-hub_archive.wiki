@@ -1,3 +1,5 @@
+NOTE: Validation is currently disabled, but participants are still asked to submit files in accordance with the checks described below. 
+
 The metadata checks are implemented to conform to the specifications specified [in this file](https://github.com/midas-network/covid19-scenario-modeling-hub/blob/master/data-processed/METADATA.md). In addition to them, the following checks are run:  
 - Metadata file must have proper [yaml format](https://docs.ansible.com/ansible/latest/reference_appendices/YAMLSyntax.html).
 - `team_name` needs to be distinct from any already existing `team_name`.
