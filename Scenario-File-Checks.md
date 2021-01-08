@@ -1,3 +1,5 @@
+NOTE: Validation is currently disabled, but participants are still asked to submit files in accordance with the checks described below. 
+
 * **header** - must only include `scenario_id`, `scenario_name`, `location`, `target`, `target_end_date`, `type`, `quantile`, `value`, `model_projection_date`
 
 * **rows** - each row must have the same number of columns as header
