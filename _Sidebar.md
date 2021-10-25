@@ -5,4 +5,3 @@
 * [Data Validation](https://github.com/midas-network/covid19-scenario-modeling-hub/wiki/Data-Validation)
    * [Metadata Checks](https://github.com/midas-network/covid19-scenario-modeling-hub/wiki/Metadata-Checks)
    * [Model Submission File Checks](https://github.com/midas-network/covid19-scenario-modeling-hub/wiki/Scenario-File-Checks)
-   * [Running Checks Locally](https://github.com/midas-network/covid19-scenario-modeling-hub/wiki/Running-Checks-Locally)
