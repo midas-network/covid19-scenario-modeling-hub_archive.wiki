@@ -86,8 +86,9 @@ each name correctly spelled.
 ### Target information and value 
  
  * The target are corresponding to the target name as expressed in the SMH 
- Github README and wiki files: `"inc death"`, `"inc case"`, `"cum death"`, 
- `"cum case"`, `"inc hosp"`, `"cum hosp"`.
+ Github README: `"inc death"`, `"inc case"`, `"cum death"`, 
+ `"cum case"`, `"inc hosp"`, `"cum hosp"`. Starting round 14, an optional
+ target has been added: `"inc inf"`.
  
  * The submission file contains projections for all the targets. **The 
  submission file will be accepted if some targets are missing, but will return a
