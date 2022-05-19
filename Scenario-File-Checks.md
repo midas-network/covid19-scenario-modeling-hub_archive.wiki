@@ -90,7 +90,7 @@ each name correctly spelled.
  `"cum case"`, `"inc hosp"`, `"cum hosp"`. Starting round 14, an optional
  target has been added: `"inc inf"`.
  
- * The submission file contains projections for all the targets. **The 
+ * The submission file contains projections for all the required targets. **The 
  submission file will be accepted if some targets are missing, but will return a
  warning message asking the team if it’s correct and the submission might not be
  included in the Ensembles**
