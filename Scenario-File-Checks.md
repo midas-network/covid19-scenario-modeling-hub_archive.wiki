@@ -1,6 +1,6 @@
 ## File Check List
 
-### File format
+### File format (`test_column()`)
 
 The name and number of the columns are corresponding to the expected format:
 
@@ -13,7 +13,7 @@ each name correctly spelled.
  *Remarks:* If one column is missing, the submission test will directly stop and
  return an error message without running all the other tests. 
 
-### Scenario Information
+### Scenario Information (`test_scenario()`)
 
  * The name and ID of the scenarios are corresponding to the expected name and
  ID of the expected round without any typo.
@@ -21,7 +21,7 @@ each name correctly spelled.
  * The names and ID of the scenarios are correctly matching (scenario ID A = 
  scenario name A).
  
-### Column "model_projection_date" 
+### Column "model_projection_date" (`test_modelprojdate()`) 
 
  * The `model_projection_date` column contains:
      * one unique date value in the `YYYY-MM-DD` format.
@@ -31,7 +31,7 @@ each name correctly spelled.
       
  *Remarks:* Implemented since round 12 only. 
  
-### Quantiles information and value  
+### Quantiles information and value (`test_quantile()`) 
 
  * The submission file should contains quantiles matching the expected quantiles 
  value: `0.01`, `0.025`, `0.05`, `0.1`, `0.15`, `0.2`, `0.25`, `0.3`, `0.35`, 
@@ -47,7 +47,7 @@ each name correctly spelled.
  and for the scenario A, if quantile `0.01`= "5" than quantile `0.5` should be 
  equal or greater than "5".
  
-### Value and Types information
+### Value and Types information (`test_val()`)
  
  * The projection contains point values that are noted as `type` = "point" and 
  `quantile` = NA
@@ -83,17 +83,20 @@ each name correctly spelled.
  target `1 wk ahead inc case` and, scenario `A`)
  
  
-### Target information and value 
+### Target information and value (`test_target()`) 
  
  * The target are corresponding to the target name as expressed in the SMH 
- Github README: `"inc death"`, `"inc case"`, `"cum death"`, 
- `"cum case"`, `"inc hosp"`, `"cum hosp"`. Starting round 14, an optional
- target has been added: `"inc inf"`.
+ Github README and wiki files: `"inc death"`, `"inc case"`, `"cum death"`, 
+ `"cum case"`, `"inc hosp"`, `"cum hosp"`. Starting round 14, an additional
+ optional target has been added: `"inc inf"`. Also, for round 14 only, an other
+ additional optional target is possible: `"prop X"`
  
  * The submission file contains projections for all the required targets. **The 
  submission file will be accepted if some targets are missing, but will return a
- warning message asking the team if it’s correct and the submission might not be
- included in the Ensembles**
+ warning message and the submission might not be included in the Ensembles**
+ 
+ * Only for Round 14 and optional target `prop X`, the submission file should 
+ contains only point value between 0 and 1 for this target. 
  
  * Each `target_end_date` should correspond to the end of the epiweek 
  (Saturday) and should correspond to the expected value. For example, if the 
@@ -109,7 +112,8 @@ each name correctly spelled.
  still be accepted, but will return a warning message and might not be included 
  in the Ensembles**
  
-|Round|Minimal number of weeks| Maximal number of weeks|
+ 
+|Round|Mininal number of weeks| Maximal number of weeks|
 |:---|:---:|:---:|
 |1 to 9 (included)|13|26|
 |10|26|52|
@@ -117,7 +121,7 @@ each name correctly spelled.
 |13 to ...|52|52|
 
  
-### Column "location"
+### Column "location" (`test_location()`)
  
  * The submission should contains projection by location, the 'location' column 
  contains the location FIPS number as available in the 
