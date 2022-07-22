@@ -88,14 +88,14 @@ each name correctly spelled.
  * The target are corresponding to the target name as expressed in the SMH 
  Github README and wiki files: `"inc death"`, `"inc case"`, `"cum death"`, 
  `"cum case"`, `"inc hosp"`, `"cum hosp"`. Starting round 14, an additional
- optional target has been added: `"inc inf"`. Also, for round 14 only, an other
- additional optional target is possible: `"prop X"`
+ optional target has been added: `"inc inf"`. Also, for round 14 and 15 only, 
+ an other additional optional target is possible: `"prop X"`
  
  * The submission file contains projections for all the required targets. **The 
  submission file will be accepted if some targets are missing, but will return a
  warning message and the submission might not be included in the Ensembles**
  
- * Only for Round 14 and optional target `prop X`, the submission file should 
+ * Only for Round 14, Round 15, and for the optional target `prop X`, the submission file should 
  contains only point value between 0 and 1 for this target. 
  
  * Each `target_end_date` should correspond to the end of the epiweek 
@@ -113,12 +113,13 @@ each name correctly spelled.
  in the Ensembles**
  
  
-|Round|Mininal number of weeks| Maximal number of weeks|
+|Round|Minimal number of weeks| Maximal number of weeks|
 |:---|:---:|:---:|
 |1 to 9 (included)|13|26|
 |10|26|52|
 |11 to 12 (included)|12|12|
-|13 to ...|52|52|
+|13 to 14 (included)|52|52|
+|15|50|50|
 
  
 ### Column "location" (`test_location()`)
