@@ -119,8 +119,8 @@ each name correctly spelled.
 |10|26|52|
 |11 to 12 (included)|12|12|
 |13 to 14 (included)|52|52|
-|15|50|50|
-
+|15|40|40|
+|16|26|26|
  
 ### Column "location" (`test_location()`)
  
