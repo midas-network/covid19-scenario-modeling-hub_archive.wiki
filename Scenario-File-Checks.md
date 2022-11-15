@@ -4,14 +4,21 @@
 
 The name and number of the columns are corresponding to the expected format:
 
-|model_projection_date|scenario_name|scenario_id|target|target_end_date|location|type|quantile|value|
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+For quantiles submission:
 
-The order of the column is not important but it should contains 9 columns with
-each name correctly spelled. 
+| model_projection_date | scenario_name | scenario_id | target | target_end_date | location | type | quantile | value |
+|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|
 
- *Remarks:* If one column is missing, the submission test will directly stop and
- return an error message without running all the other tests. 
+For sample submission:
+
+| model_projection_date | scenario_name | scenario_id | target | target_end_date | location | sample | value |
+|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|
+
+The order of the column is not important but it should contain the
+expected number of columns with each name correctly spelled.
+*Remarks:*If one column is missing, the submission test will directly
+stop and return an error message without running all the other tests.
+
 
 ### Scenario Information (`test_scenario()`)
 
@@ -95,7 +102,7 @@ each name correctly spelled.
  submission file will be accepted if some targets are missing, but will return a
  warning message and the submission might not be included in the Ensembles**
  
- * Only for Round 14, Round 15, and for the optional target `prop X`, the submission file should 
+ * Only for Round 14 and Round 15, and for the optional target `prop X`, the submission file should 
  contains only point value between 0 and 1 for this target. 
  
  * Each `target_end_date` should correspond to the end of the epiweek 
@@ -138,13 +145,13 @@ be automatically print on the validation but, please feel free to ignore it.
 ## File Checks Running Locally
 
 Starting Round 13, each submission will be validated using the `validate_submision()`
-function from the [covid19SMHvalidation R package](https://github.com/midas-network/covid19SMHvalidation/).
+function from the [covid19SMHvalidation R package](https://github.com/midas-network/SMHvalidation/).
 The package is currently only available on GitHub, to install it please follow
 the next steps:
 
 ```{r}
 install.packages("remotes")
-remotes::install_github("midas-network/covid19SMHvalidation", 
+remotes::install_github("midas-network/SMHvalidation", 
                         build_vignettes = TRUE,
                         ref = "main") 
 ```
@@ -155,23 +162,45 @@ package from GitHub.
 To load the package, please do:
 
 ```{r}
-library(covid19SMHvalidation)
+library(SMHvalidation)
 ```
 The package contains a `validate_submission()` function allowing the user to check their SMH submissions locally. 
 
-To test a submission file, it's necessary to provide 2 argurments:
+### Prerequisite
 
- * the path of the file to test (CSV, ZIP or GZ file format)
- * a named list of data frame containing the observed data. We highly recommend 
- to use the output of the `pull_gs_data()` function. The list should have the 
- same format: each data frame should be named with the corresponding `covidcast` 
- signal except "hospitalization" instead of "confirmed_admissions_covid_1d".
+To test a submission file, the function requires multiple parameters:
+
+* `path`: path to the submission files. The SMHvalidation package contains 3 examples files 
+that can be used to test the function. There paths can be accessed by using: 
+`system.file("extdata", "FILENAME", package = "SMHvalidation")`. the
+3 filenames (+ quick descriptions) are:
+    * "2022-01-09_team-model.csv" : should returns no issues
+    * "2021-08-15_team-model.gz" : should returns multiple warnings
+    * "2021-11-14_team-model.zip" : should returns multiple warnings and errors
+* `lst_gs`: named list of data frame containing the observed data. 
+We highly recommend to use the output of the `pull_gs_data()` function as input.
+This function will generate the output in the expected format with the expected 
+data. For more information, please do `?pull_gs_data()`. This parameter can be 
+set to `NULL` is no observed data comparison is required. 
+* `pop_path`: path to a table containing the population size of each 
+geographical entities by FIPS (in a column "location") and by location name. 
+For example, path to the locations file in the 
+[COVID19 Scenario Modeling Hub GitHub repository](https://github.com/midas-network/covid19-scenario-modeling-hub/blob/master/data-locations/locations.csv)
+* `js_def`: list containing the round specific and scenario information. The covid19-scenario-modeling-hub repository contains metadata files starting round 16. For example, for Round 16, the path could be:
+```
+# For quantile format:
+js_def <- "https://raw.githubusercontent.com/midas-network/covid19-scenario-modeling-hub/master/code/validation/round_metadata/2022-10-30_metadata.json"
+# For sample format:
+js_def <- "https://raw.githubusercontent.com/midas-network/covid19-scenario-modeling-hub/master/code/validation/round_metadata/2022-10-30_metadata-sample.json"
+```
+### Validation
 
 ```{r}
 lst_gs <- pull_gs_data()
-validate_submission("PATH/TO/SUBMISSION", lst_gs)
+pop_path <- "https://raw.githubusercontent.com/midas-network/covid19-scenario-modeling-hub/master/data-locations/locations.csv"
+js_def <- "PATH/TO/METADATA.json"
+validate_submission("PATH/TO/SUBMISSION", lst_gs, pop_path, js_def)
 ```
-
 As a warning, if you wanted to test previous rounds submission:
 
   * The vast majority of submissions done in 2021 will returns an error on the 
@@ -187,7 +216,7 @@ These 2 errors can be ignored.
 
 ## File Visualization Running Locally
 
-The [covid19SMHvalidation R package](https://github.com/midas-network/covid19SMHvalidation/) contains also a plotting functionality to output a plot of each location and target, with all scenarios and observed data incorporated.containing
+The [SMHvalidation R package](https://github.com/midas-network/SMHvalidation/) contains also a plotting functionality to output a plot of each location and target, with all scenarios and observed data incorporated.containing
 
 To run in locally, please follow:
 
