@@ -166,9 +166,10 @@ validate_submission("PATH/TO/SUBMISSION", js_def, lst_gs, pop_path)
 ```
 If you want to test a previous round's submission:
 
-As the submission file format has been updated starting round 17 (April 2023), the latest
-version of the validation will not run on previous file format. To use the validation
-on submission before round 17 please use the `SMHvalidation` package version 0.0.0.9.
+As the submission file format has been updated in April 2023 and in August 2023, 
+To test round 17 submissions, please use the `SMHvalidation` package version 0.0.1.
+To use the validation on submission before round 17 please use the `SMHvalidation` 
+package version 0.0.0.9.
 
   * The vast majority of submissions done in 2021 will return an error on the 
 model_projection_date column as the rules and tests on this column have been 
