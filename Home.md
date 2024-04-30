@@ -1,6 +1,8 @@
 Welcome to the covid19-scenario-modeling-hub wiki!
 
+
 * Submitting Model Output Projections
+   * [Quickstart](https://scenariomodelinghub.org/documentation/gh_quickstart.html)
    * [Data Submission Instructions](https://github.com/midas-network/covid19-scenario-modeling-hub/tree/master/data-processed#data-submission-instructions)
    * [Metadata Submission Instructions](https://github.com/midas-network/covid19-scenario-modeling-hub/blob/master/data-processed/METADATA.md)
 * [Data Validation](https://github.com/midas-network/covid19-scenario-modeling-hub/wiki/Data-Validation)
