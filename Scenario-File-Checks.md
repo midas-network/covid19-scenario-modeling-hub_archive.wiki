@@ -131,35 +131,70 @@ validate_submission(projection_path, js_def, pop_path = pop_path,
 
 #### Output
 
+The function can generate 3 different outputs:
 
+-   message when the submission does not contain any issues
+-   warning + report message when the submission contains one or
+    multiple minor issues that do not prevent the submission from being
+    included.
+-   error + report message when the submission contains one or
+    multiple minor and/or major issues that prevent the submission from being
+    included. In this case the submission file will have to be updated
+    to be included in the corresponding SMH round.
+
+The example run should return a message:
+```
+Run validation on files: 2024-04-28/cum death/2024-04-28-MyTeam-MyModel0.gz.parquet, 2024-04-28/cum hosp/2024-04-28-MyTeam-MyModel0.gz.parquet, 2024-04-28/inc death/2024-04-28-MyTeam-MyModel0.gz.parquet, 2024-04-28/inc hosp/2024-04-28-MyTeam-MyModel0.gz.parquet
+End of validation check: all the validation checks were successful
+```
+
+Please verify before submitting that the submission file(s) are in 
+the expected `data-processed/` team-model folder and no additional
+folder are in the repository, to avoid issue during the automatic 
+validation. 
+
+#### Previous round
 
 If you want to test a previous round's submission:
 
-As the submission file format has been updated in April 2023 and in August 2023, 
-To test round 17 submissions, please use the `SMHvalidation` package version 0.0.1.
-To use the validation on submission before round 17 please use the `SMHvalidation` 
-package version 0.0.0.9.
+As the submission file format has been updated in 2024, please use past version of
+the package to validation previous round. As the validation requirement
+and parameter behavior as evolve with time, please refer to the past version
+of the documentation included in the package to run the validation function.
 
+As a warning:
   * The vast majority of submissions done in 2021 will return an error on the 
 model_projection_date column as the rules and tests on this column have been 
 made and put in place only since 2022 (round 12).
-
   * Also the observed data might have been corrected after the previous round's
 submissions and so, previous submissions might have an error saying:
   `"Error: Some value(s) are inferior than the last observed cumulative death 
 count. Please check location(s): 39 "` (location 39 for example)
 
-These 2 errors can be ignored.
 
 ## File Visualization Running Locally (only for quantiles values)
 
-The [SMHvalidation R package](https://github.com/midas-network/SMHvalidation/) contains plotting functionality to output a plot of each location and target, with all scenarios and observed data incorporated.
+The [SMHvalidation R package](https://github.com/midas-network/SMHvalidation/)
+contains plotting functionality to output a plot of each location and target, 
+with all scenarios and observed data incorporated. The visualization
+function accept only **quantile** output type. 
 
 To run this visualization locally:
 
 ```
-lst_gs <- pull_gs_data() # run this line if not done previously
-generate_validation_plots(path_proj = "PATH/TO/SUBMISSION", lst_gs=lst_gs , 
-                          save_path=getwd(), y_sqrt = FALSE, plot_quantiles = c(0.025, 0.975))
+lst_gs <- NULL # set to NULL to not compare to observed data
+generate_validation_plots(projection_path, NULL, save_path = getwd(), partition = c("origin_date", "target"))
 ```
+The function will generate a PDF file with the visualizations. 
+
+If projections files are submitted with quantiles output type, the
+visualization function will be called in the automatic validation
+and the output PDF file will be available as an "artifact" of the
+GitHub Action. Please click on 'details' on the right of the 
+'Validate submission' GitHub Action checks. The PDF is available in a ZIP
+file as an artifact of the GH Actions. For more information, please see 
+[here](https://docs.github.com/en/actions/managing-workflow-runs/downloading-workflow-artifacts)
+
+
+
 
