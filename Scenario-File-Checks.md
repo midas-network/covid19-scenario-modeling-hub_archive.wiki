@@ -1,117 +1,6 @@
 ## File Check List
 
-The following list indicates the conditions that must be met for submissions to be considered valid.
-
-### File format (`test_column()`)
-
-The name and number of the columns are corresponding to the expected format:
-
-| model_projection_date | scenario_name | scenario_id | target | target_end_date | location | type | type_id | value |
-|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|:------:|
-
-The order of the column is not important but it should contain the
-expected number of columns with each name correctly spelled.
-If one column is missing, the submission test will directly
-stop and return an error message without running all the other tests.
-
-### Scenario Information (`test_scenario()`)
-
- * The ID of the scenarios are corresponding to the expected
- ID of the expected round without any typo.
- 
-### Column "origin_date" (`test_origindate()`) 
-
- * The `origin_date` column contains:
-     * one unique date value in the `YYYY-MM-DD` format.
-     * the date in the submission file matches the date in the name of the 
-     file.
-     * the date in the submission file matches the projection starting date.
-
-### Samples information and value (`test_sample()`)
-
- *   The column `type_id` for the type 'sample' rows should only contain
-    expected integer values (between 1 and 100).
-
- *   The submission should contain a unique sample identifier for each
-    scenario/target/location/horizon combination.
- 
-### Quantiles information and value (`test_quantile()`) 
-
-If the submission contains quantiles value only, 
-
- * The submission file should contains quantiles matching the expected quantiles 
- value: `0.01`, `0.025`, `0.05`, `0.1`, `0.15`, `0.2`, `0.25`, `0.3`, `0.35`, 
- `0.4`, `0.45`, `0.5`, `0.55`, `0.6`, `0.65`, `0.7`, `0.75`, `0.8`, `0.85`, 
- `0.9`, `0.95`, `0.975`, `0.99`. 
- 
- * For each target/scenario/location group, the value increases with the 
- quantiles. For example, for the 1st week ahead of target X for the location Y
- and for the scenario A, if quantile `0.01`= "5" then quantile `0.5` should be 
- equal or greater than "5".
- 
-### Value and Types information (`test_val()`)
- 
- * Each type/type_id/target/scenario/location/(age_group, etc.) group
- combination has one unique value projected. For example: only 1
- value for quantile `0.5`, location `US`, target `inc hosp`, horizon
- `1` and, scenario `A`)
- 
- * The projection contains only values greater than or equal to 0
- 
- * For each target/scenario/location group (except locations `66` (Guam), 
- `69` (Northern Mariana Island), `60` (American Samoa), `74` (US. Minor Outlying 
- Islands)), the whole projection must not contain a unique value for the complete
- time serie. 
- For example, the projection for the incidence hospitalization for one location and 
- for one scenario must contain more than one unique value for the whole time 
- series. **As there is a possibility that 0 death or hospitalization might be 
- projected, the submission will still be accepted if the test failed but it 
- will return a warning message asking to verify the projection.**
- 
- * Each projected value cannot by greater than the population
- size of the corresponding geographical entity. **As an individual can be 
- reinfected, the submission will still be accepted if the test failed but it
- will return a warning message asking to verify the projection.**
- 
-### Target information and value (`test_target()`) 
- 
- * The target are corresponding to the target name as expressed in the SMH 
- Github README and wiki files: `"inc death"`, `"inc hosp"`, `"cum death"`, etc. 
- 
- * The submission file contains projections for all the required targets. **The 
- submission file will be accepted if some targets are missing, but will return a
- warning message and the submission might not be included in the Ensembles**
- 
- * The submission file contains projection for an expected number of weeks. **If 
- the file contains more projected weeks than expected, the submission will still
- be accepted, but will return a warning message and the additional weeks will 
- not be included in the visualization on the SMH website. Starting with round 13,
- if the file contains fewer projected weeks than expected, the submission will 
- still be accepted, but will return a warning message and might not be included 
- in the Ensembles**
- 
-|Round|Minimal number of weeks| Maximal number of weeks|
-|:---|:---:|:---:|
-|1 to 9 (included)|13|26|
-|10|26|52|
-|11 to 12 (included)|12|12|
-|13 to 14 (included)|52|52|
-|15|40|40|
-|16|26|26|
-|17|104|260|
- 
-### Column "location" (`test_location()`)
- 
- * The submission should contains projection by location for the expected location, 
- and the 'location' column contains the location FIPS number as available in the 
- [location table](https://github.com/midas-network/covid19-scenario-modeling-hub/blob/master/data-locations/locations.csv) 
- in the SMH GitHub Repository. If the FIPS number is missing a trailing zero, 
- the submission will be accepted but a warning message will be returned.
- 
-*Remarks:* If a submission file contains only state level projections (one or 
-multiple), the `location` column might be automatically identified as numeric even
-if it was submitted in a character format. In this case, a warning message will
-be automatically print on the validation. Please feel free to ignore this error.
+The complete list of checks is available on the [Scenario Modeling Hub website - Validation Documentation](https://scenariomodelinghub.org/documentation/validation.html)
 
 ## File Checks Running Locally
 
@@ -121,7 +10,7 @@ function from the [SMHvalidation R package](https://github.com/midas-network/SMH
 The package is currently available on GitHub. To install it please follow
 the following steps:
 
-```{r}
+```r
 install.packages("remotes")
 remotes::install_github("midas-network/SMHvalidation", 
                         build_vignettes = TRUE) 
@@ -132,7 +21,7 @@ package from GitHub.
 
 To load the package, execute the following command:
 
-```{r}
+```r
 library(SMHvalidation)
 ```
 The package contains a `validate_submission()` function allowing the user to check their SMH submissions locally. 
@@ -140,30 +29,110 @@ The package contains a `validate_submission()` function allowing the user to che
 ### Prerequisite
 
 To test a submission file, the function requires multiple parameters:
+-   `path`: path to the submissions file (or folder, for partitioned data) to
+    test. A vector of parquet files can also be inputted, in this case, the
+    validation will be run on the aggregation of all the parquet files
+    together, and each file individually should match the expected SMH
+    standard. If partition is not set to `NULL`, the path
+    to the folder containing only the partitioned data should be input.
+  
+-   `js_def`: path to JSON file containing round definitions: names of columns,
+    target names, ... following the `tasks.json`
+    [Hubverse format](https://hubdocs.readthedocs.io/en/latest/user-guide/hub-config.html#hub-model-task-configuration-tasks-json-file)
+    -   the information in the JSON file can be separated in multiple groups for
+        each round:
+        -   The "task_ids" object defines both labels and contents for each
+            column in submission files. Any unique combination of the values
+            define a single modeling task. For example, for SMH it can be the
+            columns: `"scenario_id"`, `"location"`, `"origin_date"`,
+            `"horizon"`, `"target"`, `"age_group"`, `"race_ethnicity"`.
+        -   The "output_type" object defines accepted representations for
+            each task. For example, for SMH it concerns the columns:
+            `"output_type"`, `"output_type_id"`, `"run_grouping"`,
+            `"stochastic_run"` and `"value"`.
 
-* `path`: path to the submission file(s). The SMHvalidation package contains multiple examples
- files that can be used to test the function. Please refer to the package documentation for 
- more information
-* `js_def`: path to a JSON file containing the round specific and scenario information, 
- following the [Consortium of Infectious Disease Modeling Hubs standard](https://github.com/Infectious-Disease-Modeling-Hubs/schemas)
-* `lst_gs`: named list of data frames containing the observed data. 
-We highly recommend to use the output of the `pull_gs_data()` function as input.
-This function will generate the output in the expected format with the expected 
-data. For more information, please do `?pull_gs_data()`. This parameter can be 
-set to `NULL` is no observed data comparison is required. 
-* `pop_path`: path to a table containing the population size of each 
-geographical entities by FIPS (in a column "location") and by location name. 
+Some additional optional parameters are available:
+
+-   `lst_gs`: named list of the data frame containing the observed data. We
+    highly recommend using the output of the `SMHvalidation::pull_gs_data()` function
+    as input. This function will generate the output in the expected
+    format with the expected data. For more information, please see
+    `?pull_gs_data()`. This parameter can be set to `NULL` (default) to 
+     not compare between the value and the observed data.
+-   `pop_path`: path to a table containing the population size of each
+    geographical entity by FIPS (in a column "location") and by
+    location name. For example, path to the locations file in the
+    [COVID19 Scenario Modeling Hub GitHub
+    repository](https://github.com/midas-network/covid19-scenario-modeling-hub/blob/master/data-locations/locations.csv).
+     This parameter can be set to `NULL` (default) to not run a comparison
+     between the value and the population size data.
+-   `merge_sample_col`: Boolean to indicate if in the submission file(s), the
+     output type `"sample"` has the `"output_type_id"` column set to `NA` and
+     the information is instead contained in 2 columns: `"run_grouping"` and
+     `⁠"stochastic_run`⁠". By default, `FALSE`
+-   `partition`: character vector indicating if the submission file is
+     partitioned and if so, which field (or column) names correspond to the path
+     segments. By default, `NULL` (no partition). See
+     [arrow R package](https://arrow.apache.org/docs/r/) for more information,
+     and especially `arrow::write_dataset()`, `arrow::open_dataset()` functions.
+     **Warning**: If the submission files is in a "partitioned" format, 
+     the `path` parameter should be to a directory to a folder containing 
+     **ONLY** the "partitioned" files. If any other file is present in the 
+     directory, it will be included in the validation.
+-    `n_decimal`: integer, number of decimal points accepted in the column
+      `"value"` (only for `"sample"` output type), if `NULL` (default) no limit
+      expected.
+-    `round_id`: character string, round identifier. This identifier is used to
+      extract the associated round information from the `js_def` parameter.
+      If `NULL` (default), extracted from path.
 
 ### Run the validation 
 
-Run without testing against observed data:
+To test the model output projections from Round 18:
 
+#### Prerequisite
+
+It is important to set the working directory to the folder containing 
+all the data required to run the validation, here, for 
+example, we will take a path to `covid19-scenario-modeling-hub/` and
+We will use the projection from the "MyTeam-MyModel" group as example.
+
+As stated previously, if the data are partition, the path for validation
+should be set to a folder containing **only** the partitioned data should be input.
+
+So first, it is required to copy the "data-processed/MyTeam-MyModel/2024-04-28/" to a 
+"validation/MyTeam-MyModel/2024-04-28/" folder. 
+
+Then, all the parameters can be set: 
+```r
+setwd("~/covid19-scenario-modeling-hub")
+# Path to the folder containing the projection file
+projection_path <- "validation/MyTeam-MyModel/"
+# Path to JSON file containing round definitions
+js_def <- "hub-config/tasks.json"
+# path to a table containing the population size of each geographical entity by FIPS
+pop_path <- "data-locations/locations.csv"
 ```
-js_def <- "https://raw.githubusercontent.com/midas-network/covid19-scenario-modeling-hub/master/hub-config/tasks.json"
-pop_path <- "https://raw.githubusercontent.com/midas-network/covid19-scenario-modeling-hub/master/data-locations/locations.csv"
-lst_gs <- NULL
-validate_submission("PATH/TO/SUBMISSION", js_def, lst_gs, pop_path)
+#### Validation
+
+Following the documentation associated with the round, available in the 
+[data-processed/README.md](https://github.com/midas-network/covid19-scenario-modeling-hub/blob/master/data-processed/README.md), 
+some optional parameters should be set:
+- partition = `"origin_date", "target"`
+- `n_decimal = 1` 
+- `merge_sample_col = TRUE` as the sample pairing information is expected to be available
+into two columns (`run_grouping` and `stochastic_run`)
+
+```r
+validate_submission(projection_path, js_def, pop_path = pop_path, 
+                    partition = c("origin_date", "target"), n_decimal = 1, 
+                    merge_sample_col = TRUE)
 ```
+
+#### Output
+
+
+
 If you want to test a previous round's submission:
 
 As the submission file format has been updated in April 2023 and in August 2023, 
@@ -190,6 +159,7 @@ To run this visualization locally:
 
 ```
 lst_gs <- pull_gs_data() # run this line if not done previously
-generate_validation_plots(path_proj = "PATH/TO/SUBMISSION", lst_gs=lst_gs , save_path=getwd(), y_sqrt = FALSE, plot_quantiles = c(0.025, 0.975))
+generate_validation_plots(path_proj = "PATH/TO/SUBMISSION", lst_gs=lst_gs , 
+                          save_path=getwd(), y_sqrt = FALSE, plot_quantiles = c(0.025, 0.975))
 ```
 
