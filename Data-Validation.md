@@ -2,6 +2,6 @@ Validation of data in the data-processed directory is performed by the script `v
 
 [Metadata Checks](https://github.com/midas-network/covid19-scenario-modeling-hub/wiki/Metadata-Checks)
 
-[Scenario Checks](https://github.com/midas-network/covid19-scenario-modeling-hub/wiki/Scenario-File-Checks)
+[Model output Checks](https://scenariomodelinghub.org/documentation/validation.html)
 
 [Running Checks Locally](https://github.com/midas-network/covid19-scenario-modeling-hub/wiki/Scenario-File-Checks#file-checks-running-locally)
