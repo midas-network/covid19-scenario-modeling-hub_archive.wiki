@@ -88,7 +88,8 @@ Some additional optional parameters are available:
 
 ### Run the validation 
 
-To test the model output projections from Round 18:
+To test the model output projections from Round 18, please use at least the version 0.1.0
+of the validation package:
 
 #### Prerequisite
 
